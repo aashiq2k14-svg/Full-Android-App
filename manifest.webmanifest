@@ -1,0 +1,17 @@
+{
+  "name": "Smart Traffic Light & Mini Cars",
+  "short_name": "Traffic Light",
+  "description": "Our school project: a smart traffic light that talks to mini cars. Class VII E, ISS – Indian School Sohar.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D1B2A",
+  "theme_color": "#0D1B2A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

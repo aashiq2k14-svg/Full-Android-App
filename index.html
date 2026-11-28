@@ -8,7 +8,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Smart Traffic Light & Mini Cars</title>
-<link rel="icon" href="https://aashiq2k14-svg.github.io/traffic-light/icons/icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Traffic Light">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0D1B2A;color:#fff;font-family:"Segoe UI",Roboto,system-ui,Arial,sans-serif;overflow:hidden}
@@ -109,6 +112,8 @@ video{width:100%;max-height:100%;background:#000;border-radius:12px}
 .over .go{background:#FDD835;color:#111;padding:14px 26px;border-radius:14px;font-size:20px;font-weight:800;border:0;animation:pulse 1.2s infinite;cursor:pointer}
 @keyframes pulse{50%{transform:scale(1.06)}}
 .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:#43A047;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;z-index:30;max-width:90%;text-align:center}
+.inst{background:#43A047;color:#fff;border:0;border-radius:14px;padding:12px 22px;font-size:17px;font-weight:800;cursor:pointer}
+.inst2{margin-left:auto;background:#43A047;color:#fff;border:0;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:800;cursor:pointer;flex-shrink:0}
 .busy{position:fixed;inset:0;background:rgba(13,27,42,.85);display:flex;align-items:center;justify-content:center;z-index:25;font-size:20px;font-weight:800;color:#FFD54F}
 </style>
 </head>
@@ -120,6 +125,7 @@ video{width:100%;max-height:100%;background:#000;border-radius:12px}
   <h1>🚦 Smart Traffic Light 🚗</h1>
   <p>⭐ Class VII E · ISS – Indian School Sohar ⭐</p>
   <button class="go">👆 Tap to start</button>
+  <button class="inst hidden" id="inst">📲 Install app</button>
 </div>
 
 <!-- goodbye screen (after Exit) -->
@@ -145,6 +151,7 @@ video{width:100%;max-height:100%;background:#000;border-radius:12px}
     <div class="hero">
       <div class="mini"><i style="background:#E53935;color:#E53935"></i><i style="background:#FDD835;color:#FDD835"></i><i style="background:#43A047;color:#43A047"></i></div>
       <div><h1>Smart Traffic Light &amp; Mini Cars</h1><p>⭐ Class VII E · ISS – Indian School Sohar ⭐</p></div>
+      <button class="inst2 hidden" id="inst2">📲 Install</button>
     </div>
     <div class="grid">
       <button data-go="about" style="background:#E53935;color:#fff"><b>💡</b>About<small>the idea</small></button>
@@ -686,6 +693,27 @@ $("#bioSet").onclick = () => {
   else bioEnroll();
 };
 function confirmOff() { const b = $("#bioSub"); if (b.dataset.sure) { delete b.dataset.sure; return true; } b.dataset.sure = 1; b.textContent = "tap again to turn off"; setTimeout(() => { delete b.dataset.sure; bioLabel(); }, 3000); return false; }
+
+/* ---------------- install as an app (home-screen icon, full screen, works offline) ---------------- */
+let installEvt = null;
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const showInst = (on) => ["#inst", "#inst2"].forEach((s) => $(s).classList.toggle("hidden", !on || standalone));
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; showInst(true); });
+window.addEventListener("appinstalled", () => { installEvt = null; showInst(false); toast("✅ Installed! Open it from your home screen", 3500); });
+if (isIOS) showInst(true);
+async function doInstall(e) {
+  e.stopPropagation();
+  if (installEvt) {
+    installEvt.prompt();
+    const r = await installEvt.userChoice.catch(() => ({}));
+    installEvt = null;
+    if (r.outcome === "accepted") showInst(false);
+  } else if (isIOS) toast('In Safari tap Share ⬆️, then "Add to Home Screen"', 5000);
+  else toast('Open the browser menu ⋮ and tap "Install app"', 5000);
+}
+$("#inst").onclick = doInstall; $("#inst2").onclick = doInstall;
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
