@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Smart Traffic Light & Mini Cars</title>
-<link rel="icon" href="../icons/icon-192.png">
+<link rel="icon" href="https://aashiq2k14-svg.github.io/traffic-light/icons/icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0D1B2A;color:#fff;font-family:"Segoe UI",Roboto,system-ui,Arial,sans-serif;overflow:hidden}
@@ -77,7 +77,7 @@ pre.note{white-space:pre-wrap;word-wrap:break-word;font:14px/1.5 Consolas,"Robot
 .frame{flex:1;border:0;width:100%;background:#fff;min-height:0}
 video{width:100%;max-height:100%;background:#000;border-radius:12px}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.gal div{width:100%;aspect-ratio:1;border-radius:8px;cursor:pointer;background-color:#16293f;background-image:url(photos/thumbs.jpg)}
+.gal div{width:100%;aspect-ratio:1;border-radius:8px;cursor:pointer;background-color:#16293f;background-image:url(thumbs.jpg)}
 .viewer{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#000;position:relative;touch-action:pan-y}
 .viewer img{max-width:100%;max-height:100%;object-fit:contain}
 .nav2{display:flex;gap:8px;padding:8px 10px calc(env(safe-area-inset-bottom) + 10px);flex-shrink:0;align-items:center}
@@ -208,13 +208,13 @@ video{width:100%;max-height:100%;background:#000;border-radius:12px}
 
   <!-- 3D MODEL -->
   <section class="screen fill" data-s="model">
-    <div class="sub"><span class="info">Drag to turn · pinch to zoom</span><a class="blue" style="text-decoration:none;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px" href="../3d.html" target="_blank" rel="noopener">⤢ Full screen</a></div>
+    <div class="sub"><span class="info">Drag to turn · pinch to zoom</span><a class="blue" style="text-decoration:none;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px" href="https://aashiq2k14-svg.github.io/traffic-light/3d.html" target="_blank" rel="noopener">⤢ Full screen</a></div>
     <div id="modelBox" style="flex:1;display:flex;min-height:0"></div>
   </section>
 
   <!-- PHONE APP -->
   <section class="screen fill" data-s="phone">
-    <div class="sub"><span class="info">Our Bluetooth remote. Practice mode works without the traffic light.</span><a class="blue" style="text-decoration:none;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px" href="../" target="_blank" rel="noopener">⤢ Open app</a></div>
+    <div class="sub"><span class="info">Our Bluetooth remote. Practice mode works without the traffic light.</span><a class="blue" style="text-decoration:none;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px" href="https://aashiq2k14-svg.github.io/traffic-light/" target="_blank" rel="noopener">⤢ Open app</a></div>
     <div id="phoneBox" style="flex:1;display:flex;min-height:0"></div>
   </section>
 
@@ -388,11 +388,11 @@ const ENTER = {
     $("#cVoice").onclick = () => say(it.v);
     say(it.v);
   },
-  model() { $("#modelBox").innerHTML = '<iframe class="frame" src="../3d.html" title="3D model" allow="fullscreen"></iframe>'; },
-  phone() { if (!$("#phoneBox iframe")) $("#phoneBox").innerHTML = '<iframe class="frame" src="../" title="Phone app" allow="bluetooth"></iframe>'; },
+  model() { $("#modelBox").innerHTML = '<iframe class="frame" src="https://aashiq2k14-svg.github.io/traffic-light/3d.html" title="3D model" allow="fullscreen"></iframe>'; },
+  phone() { if (!$("#phoneBox iframe")) $("#phoneBox").innerHTML = '<iframe class="frame" src="https://aashiq2k14-svg.github.io/traffic-light/" title="Phone app" allow="bluetooth"></iframe>'; },
   photo(i) {
     const ph = P.photos[i];
-    $("#phImg").src = "photos/p" + String(i + 1).padStart(2, "0") + ".jpg";
+    $("#phImg").src = "p" + String(i + 1).padStart(2, "0") + ".jpg";
     $("#phCap").textContent = ph;
     $("#phNum").textContent = (i + 1) + " / " + P.photos.length;
   },
@@ -534,7 +534,7 @@ function copyText(t) {
 }
 
 /* =====================================================================
-   TEAM AREA: every file in team/ is locked with AES-256-GCM.
+   TEAM AREA: every .enc file is locked with AES-256-GCM.
    The key comes from the password (PBKDF2-SHA256). Nothing secret is in this page.
    ===================================================================== */
 const V = { key: null, raw: null, idx: null, slides: null, docs: {}, urls: [] };
@@ -544,7 +544,7 @@ const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 let HEAD = null;                                             // salt + iterations + locked index (team/k.enc)
 async function head() {
   if (HEAD) return HEAD;
-  const r = await fetch("team/k.enc", { cache: "no-cache" }); if (!r.ok) throw new Error("missing");
+  const r = await fetch("k.enc", { cache: "no-cache" }); if (!r.ok) throw new Error("missing");
   const b = new Uint8Array(await r.arrayBuffer());
   if (td.decode(b.slice(0, 4)) !== "STL1") throw new Error("bad file");
   const it = new DataView(b.buffer).getUint32(20);
@@ -594,7 +594,7 @@ $("#pwEye").onclick = () => { const p = $("#pw"); p.type = p.type === "password"
 $("#lockNow").onclick = () => { lockVault(true); T = [HOME]; ti = 0; show(HOME); };
 
 async function getBlob(file) {
-  const r = await fetch("team/" + file); if (!r.ok) throw new Error("missing " + file);
+  const r = await fetch(file); if (!r.ok) throw new Error("missing " + file);
   return dec(V.key, new Uint8Array(await r.arrayBuffer()));
 }
 function cut(bytes, sizes, type) {
