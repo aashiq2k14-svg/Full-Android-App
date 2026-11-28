@@ -1,5 +1,5 @@
 // Lets the project app install on a phone and open offline. Bump VERSION after uploading a new index.html.
-const VERSION = "stl-project-v1";
+const VERSION = "stl-project-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "maskable-512.png", "thumbs.jpg"];
 const BASE = new URL("./", self.location).pathname;
 
